@@ -34,3 +34,11 @@ export const registrarUsuario = async (usuario, password) => {
         usuario
     };
 };
+
+export const buscarUsuarioPorId = (id) => {
+    const consulta = db.prepare(
+        'SELECT id, usuario, fecha_registro FROM usuarios WHERE id = ?'
+    );
+
+    return consulta.get(id);
+};

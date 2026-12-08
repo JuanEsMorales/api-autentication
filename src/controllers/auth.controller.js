@@ -3,7 +3,8 @@ import bcrypt from 'bcrypt';
 
 import {
     buscarUsuario,
-    registrarUsuario
+    registrarUsuario,
+    buscarUsuarioPorId
 } from '../services/auth.service.js';
 
 // Controlador para registrar usuarios
@@ -137,6 +138,40 @@ export const login = async (req, res) => {
 
     } catch (error) {
         console.error('Error al iniciar sesión:', error);
+
+        return res.status(500).json({
+            mensaje: 'Error interno del servidor'
+        });
+    }
+};
+
+export const profile = (req, res) => {
+    try {
+        // Obtener el identificador del usuario desde el token
+        const idUsuario = req.usuario.sub;
+
+        // Buscar el usuario en la base de datos
+        const usuarioEncontrado = buscarUsuarioPorId(idUsuario);
+
+        // Comprobar que el usuario todavía exista
+        if (!usuarioEncontrado) {
+            return res.status(404).json({
+                mensaje: 'Usuario no encontrado'
+            });
+        }
+
+        // Devolver únicamente información pública
+        return res.status(200).json({
+            mensaje: 'Acceso autorizado',
+            usuario: {
+                id: usuarioEncontrado.id,
+                usuario: usuarioEncontrado.usuario,
+                fechaRegistro: usuarioEncontrado.fecha_registro
+            }
+        });
+
+    } catch (error) {
+        console.error('Error al consultar el perfil:', error);
 
         return res.status(500).json({
             mensaje: 'Error interno del servidor'
