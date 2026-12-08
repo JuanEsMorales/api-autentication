@@ -11,3 +11,10 @@ node_modules/
 
 # Logs
 npm-debug.log*
+
+# Variables de entorno
+.env
+.env.*
+
+# Permitir plantilla de configuración
+!.env.example
