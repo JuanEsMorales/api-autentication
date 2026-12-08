@@ -1,13 +1,19 @@
 import express from 'express';
 
-// Importar el controlador de registro
-import { register } from '../controllers/auth.controller.js';
+// Importar los controladores de autenticación
+import {
+    register,
+    login
+} from '../controllers/auth.controller.js';
 
-// Crear el enrutador de autenticación
+// Crear el enrutador
 const router = express.Router();
 
-// Endpoint para registrar usuarios
+// Ruta para registrar usuarios
 router.post('/register', register);
+
+// Ruta para iniciar sesión
+router.post('/login', login);
 
 // Exportar las rutas
 export default router;
